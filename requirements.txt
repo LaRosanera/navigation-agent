@@ -1,0 +1,2 @@
+# Pin browser automation dependencies for reproducible installs.
+playwright==1.55.0
