@@ -1,0 +1,1 @@
+# persistent Chromium profile, tab handling
