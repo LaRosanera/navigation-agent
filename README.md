@@ -1,27 +1,28 @@
-# Navigation Agent
+# Screen text clicking
 
-Navigation Agent is a browser-navigation assistant built around:
+`ocr.py` can find visible text with OCR and click the center of the matching
+word or phrase. For example, to wait three seconds and click “New message”:
 
-- A persistent Playwright Chromium profile.
-- A swappable Ollama model client.
-- Structured Pydantic actions.
-- Trace-based skill recording and replay.
-- Allowlist and confirmation-based action safety.
+```powershell
+uv sync
+uv run python ocr.py "New message"
+```
 
-## Directory Overview
+Install the Tesseract OCR application separately (the Python package alone is
+not enough):
 
-- `main.py`: CLI entry point.
-- `config.py`: runtime paths and safety configuration.
-- `browser/`: Chromium lifecycle and browser-state observation.
-- `agent/`: model integration, prompt building, and response schemas.
-- `execution/`: action execution, safety, and verification.
-- `memory/`: semantic traces and short prompt history.
-- `skills/`: skill models, persistence, recording, replay, composition, and improvement.
-- `data/`: stored skills, skill history, and persistent browser state.
-- `logs/`: timestamped run artifacts.
+```powershell
+winget install --id UB-Mannheim.TesseractOCR --exact
+```
 
-## Data Files
+Restart PowerShell after installation, then run the example above. If Tesseract
+is installed but not on `PATH`, set its executable path before running:
 
-Skill JSON files belong in `data/skills/`. Prior versions are retained in
-`data/skills_history/`. Browser cookies and login state belong in
-`data/browser_profile/`.
+```powershell
+$env:TESSERACT_CMD = "C:\Program Files\Tesseract-OCR\tesseract.exe"
+uv run python ocr.py "New message"
+```
+
+`click_text("New message")` is also available to import from Python; it returns
+the clicked `(x, y)` position, or `None` when no match is found.
+`find_text("New message")` returns the position without clicking.
